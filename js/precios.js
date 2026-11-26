@@ -96,4 +96,6 @@ window.PRECIOS = {
   'nerva-exe': { pvp: 5990, conAyudas: 4390, planAuto: 825, irpf: 775, ayudaTxt: 'con Plan Auto+ e IRPF' },
   'nerva-lift': { pvp: 4690, conAyudas: 3285, planAuto: 825, irpf: 580, ayudaTxt: 'con Plan Auto+ e IRPF' },
   'nerva-cargo': { pvp: 5590, conAyudas: 4050, planAuto: 825, irpf: 715, ayudaTxt: 'con Plan Auto+ e IRPF' },
+  'nerva-spark-l3e': { pvp: 2595, conAyudas: 1505, planAuto: 825, irpf: 266, ayudaTxt: 'con Plan Auto+ e IRPF' }, // Spark L3e (26-nov-2026, PVP de la marca)
+  'nerva-spark-l1e': { pvp: 2095 }, // Spark L1e (26-nov-2026, PVP de la marca)
 };

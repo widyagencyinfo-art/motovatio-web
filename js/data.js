@@ -1591,8 +1591,8 @@ window.MARCAS = [
   "origen": "Barcelona",
   "antiFuego": true,
   "frase": "La batería que no arde: BYD Blade de LFP.",
-  "texto": "Nerva es una marca de Barcelona que monta baterías BYD Blade de litio-ferrofosfato (LFP), la química más estable que hay: en las pruebas de BYD no se incendia aunque se perfore o se aplaste. Además aguantan unos 6.000 ciclos de carga y tienen 5 años de garantía. Toda la gama se lleva con el carnet de coche o el A1.",
-  "extra": {"titulo": "La batería que no arde", "eyebrow": "Por qué Nerva", "intro": "Todas las Nerva llevan baterías BYD Blade de litio-ferrofosfato (LFP). Es la química que más aguanta sin calentarse: por eso la usa BYD en sus coches y por eso Nerva la ha elegido para sus scooters.", "puntos": [["No se incendia", "En la prueba de perforación de BYD, la batería Blade de LFP no echa humo ni llamas; en la misma prueba, las baterías de otras químicas sí arden. Más tranquilidad si la cargas en un garaje o en un trastero."], ["Dura muchísimo", "Unos 6.000 ciclos de carga: aunque la cargues cada dos días, te da para muchísimos años. Y 5 años de garantía de la batería."], ["Se carga en casa", "En un enchufe normal. La EXE II va del 0 al 80 % en unas 2 horas; la Cargo, en 1 h 40 min."], ["Marca de Barcelona", "Nerva diseña sus scooters en Barcelona y los fabrica junto a BYD, uno de los mayores fabricantes de baterías del mundo."]], "video": {"id": "3SyoE8MwPN0", "titulo": "Prueba de la Nerva EXE con baterías LFP de BYD", "canal": "Forococheselectricos"}},
+  "texto": "Nerva es una marca de Barcelona que monta baterías BYD Blade de litio-ferrofosfato (LFP), la química más estable que hay: en las pruebas de BYD no se incendia aunque se perfore o se aplaste. Además aguantan unos 6.000 ciclos de carga y tienen 5 años de garantía. Toda la gama se lleva con el carnet de coche o el A1, y la Spark de 50 también con el AM, desde los 15 años.",
+  "extra": {"titulo": "La batería que no arde", "eyebrow": "Por qué Nerva", "intro": "Todas las Nerva llevan baterías BYD Blade de litio-ferrofosfato (LFP). Es la química que más aguanta sin calentarse: por eso la usa BYD en sus coches y por eso Nerva la ha elegido para sus scooters.", "puntos": [["No se incendia", "En la prueba de perforación de BYD, la batería Blade de LFP no echa humo ni llamas; en la misma prueba, las baterías de otras químicas sí arden. Más tranquilidad si la cargas en un garaje o en un trastero."], ["Dura muchísimo", "Unos 6.000 ciclos de carga: aunque la cargues cada dos días, te da para muchísimos años. Y 5 años de garantía de la batería."], ["Se carga en casa", "En un enchufe normal. La EXE II va del 0 al 80 % en unas 2 horas; la Cargo, en 1 h 40 min. Y la Spark lleva la batería extraíble: la sacas y la cargas donde quieras."], ["Marca de Barcelona", "Nerva diseña sus scooters en Barcelona y los fabrica junto a BYD, uno de los mayores fabricantes de baterías del mundo."]], "video": {"id": "3SyoE8MwPN0", "titulo": "Prueba de la Nerva EXE con baterías LFP de BYD", "canal": "Forococheselectricos"}},
   "modelos": [
    {
     "id": "nerva-exe-ii",
@@ -1659,6 +1659,56 @@ window.MARCAS = [
      "3 modos de conducción: Eco, Normal y Sport"
     ],
     "img": "img/modelos/nerva-lift.webp"
+   },
+   {
+    "id": "nerva-spark-l3e",
+    "n": "Spark",
+    "version": "L3e",
+    "tipo": "scooter",
+    "lic": "B",
+    "carnet": "Carnet de coche (B) con 3 años, o A1",
+    "vmax": 95,
+    "auto": 100,
+    "autoNota": "en modo Eco, según la marca",
+    "potNom": 5,
+    "potPico": 7.6,
+    "extraible": true,
+    "antiFuego": true,
+    "bat": "3,5 kWh · BYD Blade LFP antiincendios · extraíble",
+    "carga": "La batería se saca y se carga donde quieras. También se enchufa la moto directamente: lleva de serie cable tipo 2 y adaptador Schuko, así que vale un enchufe de casa, un surtidor o un wallbox. Del 0 al 80 % en 2 h 50 min y completa en 3 h 30 min.",
+    "destacado": "La Nerva más barata con el carnet de coche: 95 km/h, hasta 100 km y la batería BYD Blade que no arde, y en esta además se saca para cargarla en casa.",
+    "extras": [
+     "Batería BYD Blade de LFP (litio-ferrofosfato), la química más estable: según BYD no se incendia aunque se perfore o se aplaste.",
+     "Batería extraíble: unos 6.000 ciclos de carga y 5 años de garantía",
+     "3 modos de conducción (Eco, Normal y Sport) y marcha atrás",
+     "Biplaza homologado",
+     "App Nerva City y SIM para mejoras a distancia"
+    ],
+    "img": "img/modelos/nerva-spark-l3e.webp"
+   },
+   {
+    "id": "nerva-spark-l1e",
+    "n": "Spark",
+    "version": "L1e",
+    "tipo": "ciclo",
+    "lic": "AM",
+    "carnet": "AM (desde los 15 años) o carnet de coche",
+    "vmax": 45,
+    "auto": 80,
+    "autoNota": "según la marca",
+    "pot": 1.8,
+    "extraible": true,
+    "antiFuego": true,
+    "bat": "2,06 kWh · BYD Blade LFP antiincendios · extraíble",
+    "carga": "La batería se saca y se carga donde quieras. También se enchufa la moto directamente: lleva de serie cable tipo 2 y adaptador Schuko, así que vale un enchufe de casa, un surtidor o un wallbox. Del 0 al 80 % en 1 h 35 min y completa en 2 h.",
+    "destacado": "La Spark de 50: ciclomotor con el carnet AM desde los 15 años, hasta 80 km y la batería BYD Blade que no arde y se saca para cargarla en casa.",
+    "extras": [
+     "Batería BYD Blade de LFP (litio-ferrofosfato), la química más estable: según BYD no se incendia aunque se perfore o se aplaste.",
+     "Batería extraíble: unos 6.000 ciclos de carga y 5 años de garantía",
+     "Biplaza homologado",
+     "App Nerva City y SIM para mejoras a distancia"
+    ],
+    "img": "img/modelos/nerva-spark-l1e.webp"
    },
    {
     "id": "nerva-cargo",
