@@ -151,6 +151,15 @@
   function cv(kw) { return Math.round(kw * 1.36); }
   // 21-nov-2026 (Jorge): el Silence S04, por ser cuadriciclo, 450 € (GASTOS.especiales en precios.js)
   function gastosEur(mo) { return (mo && GASTOS && GASTOS.especiales && GASTOS.especiales[mo.id]) || (GASTOS && GASTOS.eur); }
+  // 1-dic-2026 (Jorge): IRPF reservando con el 25 % antes del 31-12-2026 (LIRPF DA 58.ª 1.b). El 25 % va sobre PVP + gastos, para no quedarse corto. Se apaga solo el 1-ene-2027.
+  function irpf25Vivo() { return new Date() < new Date('2027-01-01T00:00:00+01:00'); }
+  function irpf25(mo) {
+    if (!mo || !mo.conAyudas || !mo.pvp || !irpf25Vivo()) return '';
+    var senal = Math.ceil((mo.pvp + (gastosEur(mo) || 0)) * 0.25);
+    return '<div class="i25f"><b>¿La quieres para 2027? No pierdas el 15\u00a0%.</b>' +
+      '<p>Paga <strong>' + eur(senal) + '</strong> (el 25 %) antes del 31 de diciembre y recupera unos <strong>' + eur(mo.irpf || mo.pvp - mo.conAyudas) + '</strong> en la renta, según tu caso. La matriculas cuando quieras, hasta diciembre de 2028.</p>' +
+      '<a href="ayudas-motos-electricas-2026#reserva-25">Cómo funciona</a></div>';
+  }
   function gastosTxt(mo) { return GASTOS ? '+ ' + eur(gastosEur(mo)) + ' de ' + GASTOS.txt : ''; }
   // 17-nov-2026 (Darío): los dos precios igual de grandes: «Antes de ayudas» (oscuro, sin tachar) y «Con IRPF» (verde; sin Plan Auto+ desde el 1-dic-2026)
   function dosPrecios(mo) { return '<span class="p2"><span class="p2__f"><span class="p2__l">Precio PVP</span><b>' + eur(mo.pvp) + '</b></span><span class="p2__f p2__f--ay"><span class="p2__l">Con IRPF*</span><b>' + eur(mo.conAyudas) + '</b></span></span>'; }
@@ -787,6 +796,8 @@
     $('#fPrecio').innerHTML = (mo.pvp
       ? (mo.conAyudas ? dosPrecios(mo) : '<small>Precio PVP</small><b class="pvp">' + eur(mo.pvp) + '</b>')
       : '<b class="fprecio__c">Precio a consultar</b>') + (GASTOS ? '<em>' + esc(gastosTxt(mo)) + '</em>' : '');
+    var i25 = irpf25(mo);
+    if (i25 && !$('.i25f')) $('#fPrecio').insertAdjacentHTML('afterend', i25);
     $('#fWa').href = wa('Hola, quiero más información sobre ' + art(mo) + nombre + '.');
     $('#fWa').target = '_blank'; $('#fWa').rel = 'noopener';
     if ($('#fRes')) { var rr = reservaDe(mo.id); $('#fRes').href = uReserva(mo.id); $('#fRes').textContent = 'Reservar por ' + eur(rr.eur); }
@@ -927,6 +938,7 @@
   if (pagina === 'motos') paginaMotos();
   if (pagina === 'moto') paginaMoto();
   if (pagina === 'comparar') paginaComparar();
+  if (!irpf25Vivo()) Array.prototype.forEach.call(document.querySelectorAll('[data-hasta-2026]'), function (n) { n.remove(); });
   if (pagina === 'reservar') paginaReservar();
   if (pagina === 'reserva-ok') paginaReservaOk();
   if (pagina === 'envio') { paginaEnvio(); contacto(); }
