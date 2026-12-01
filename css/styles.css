@@ -833,7 +833,7 @@ a.cmpbtn::before{display:none}
 .nav__links a.nav__nuevo::after,.menu a.nav__nuevo::after{content:"Nuevo";position:static;display:inline-block;height:auto;transform:none;transition:none;margin-left:6px;padding:2px 6px;border-radius:999px;background:var(--green);color:#fff;font:700 .58rem var(--font-t);letter-spacing:.06em;text-transform:uppercase;vertical-align:.12em}
 .nav__links a.nav__nuevo{white-space:nowrap}
 
-/* 17-nov-2026: dos precios igual de grandes, «Precio PVP» (oscuro, sin tachar) y «Con ayudas e IRPF» (verde) */
+/* 17-nov-2026: dos precios igual de grandes, «Precio PVP» (oscuro, sin tachar) y «Con IRPF» (verde) */
 .p2{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 18px;flex-basis:100%}
 .p2__f{display:flex;flex-direction:column;gap:3px;min-width:0}
 .p2__l{font:700 .64rem/1.2 var(--font-t);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);white-space:nowrap}

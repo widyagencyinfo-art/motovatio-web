@@ -152,8 +152,8 @@
   // 21-nov-2026 (Jorge): el Silence S04, por ser cuadriciclo, 450 € (GASTOS.especiales en precios.js)
   function gastosEur(mo) { return (mo && GASTOS && GASTOS.especiales && GASTOS.especiales[mo.id]) || (GASTOS && GASTOS.eur); }
   function gastosTxt(mo) { return GASTOS ? '+ ' + eur(gastosEur(mo)) + ' de ' + GASTOS.txt : ''; }
-  // 17-nov-2026 (Darío): los dos precios igual de grandes: «Antes de ayudas» (oscuro, sin tachar) y «Con ayudas e IRPF» (verde)
-  function dosPrecios(mo) { return '<span class="p2"><span class="p2__f"><span class="p2__l">Precio PVP</span><b>' + eur(mo.pvp) + '</b></span><span class="p2__f p2__f--ay"><span class="p2__l">Con ayudas e IRPF*</span><b>' + eur(mo.conAyudas) + '</b></span></span>'; }
+  // 17-nov-2026 (Darío): los dos precios igual de grandes: «Antes de ayudas» (oscuro, sin tachar) y «Con IRPF» (verde; sin Plan Auto+ desde el 1-dic-2026)
+  function dosPrecios(mo) { return '<span class="p2"><span class="p2__f"><span class="p2__l">Precio PVP</span><b>' + eur(mo.pvp) + '</b></span><span class="p2__f p2__f--ay"><span class="p2__l">Con IRPF*</span><b>' + eur(mo.conAyudas) + '</b></span></span>'; }
   function gastosHtml(mo) { return GASTOS ? '<p class="gastos">' + esc(gastosTxt(mo)) + '</p>' : ''; }
   function precioHtml(mo) {
     if (!mo.pvp) return '<p class="pr pr--c"><b>Precio a consultar</b></p>';
@@ -477,7 +477,7 @@
         licHtml(mo) +
         '<span class="nver__p">' + (pr ? 'Desde ' + eur(pr) + (mo.conAyudas ? '*' : '') : 'Precio a consultar') + '</span>' +
       '</a>';
-    }).join('') + '<p class="nhome__nota">*Precio final estimado con el Plan Auto+ (sujeto a fondos) y la deducción del 15 % en el IRPF (compras hasta el 31-12-2026). En la compra se paga el PVP; las ayudas se cobran después: el Plan Auto+ llega en menos de un año y el IRPF se recupera en la renta. ' + (GASTOS ? 'Se suman ' + eur(GASTOS.eur) + ' de ' + esc(GASTOS.txt) + '.' : '') + '</p>';
+    }).join('') + '<p class="nhome__nota">*Precio final estimado con la deducción del 15 % en el IRPF (compras hasta el 31-12-2026). En la compra se paga el PVP y el IRPF se recupera en la declaración de la renta. ' + (GASTOS ? 'Se suman ' + eur(GASTOS.eur) + ' de ' + esc(GASTOS.txt) + '.' : '') + '</p>';
   }
 
   /* ---------- novedades y reservas anticipadas (window.NOVEDADES) ---------- */
@@ -744,7 +744,7 @@
     ];
     var pasos = nov
       ? [['Pagas la reserva', 'Te llega el justificante al correo.'], ['Te llamamos', 'Cuando la moto esté disponible, cerramos el resto.'], ['A disfrutar', 'La recoges ya matriculada.']]
-      : [['Pagas la reserva', 'Te llega el justificante al correo.'], ['Te llamamos', 'Confirmamos color, plazo y precio final con tus ayudas.'], ['A disfrutar', 'La recoges ya matriculada.']];
+      : [['Pagas la reserva', 'Te llega el justificante al correo.'], ['Te llamamos', 'Confirmamos color, plazo y precio final.'], ['A disfrutar', 'La recoges ya matriculada.']];
     var pagar = r.stripe
       ? '<a class="btn btn--green btn--block rsv__pagar" id="resPagar" href="' + r.stripe + '?client_reference_id=' + encodeURIComponent(r.id) + '" aria-disabled="true">Pagar ' + E + ' de reserva</a><p class="rsv__seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pago seguro con Stripe · Tarjeta, Apple Pay o Google Pay</p>'
       : '<a class="btn btn--green btn--block rsv__pagar" id="resPagar" target="_blank" rel="noopener" href="' + wa('Hola, quiero reservar ' + (nov ? 'una unidad de la ' : 'la ') + r.nombre + ' con ' + E + '. He leído las condiciones de la reserva. ¿Cómo lo pago?') + '" aria-disabled="true">Reservar por ' + E + '</a><p class="rsv__seguro">Te escribimos por WhatsApp para hacer el pago.</p>';
@@ -846,7 +846,7 @@
       var bat = function (mo) { var m = /^([\d,]+) kWh/.exec(mo.bat || ''); return m ? parseFloat(m[1].replace(',', '.')) : 0; };
       var filas = [
         ['Precio PVP', function (mo) { return mo.pvp ? eur(mo.pvp) : 'A consultar'; }],
-        ['Con ayudas e IRPF', function (mo) { return mo.conAyudas ? eur(mo.conAyudas) + '*' : (mo.pvp ? 'Sin ayudas' : '—'); }, function (mo) { return precioDe(mo) ? -precioDe(mo) : null; }],
+        ['Con IRPF', function (mo) { return mo.conAyudas ? eur(mo.conAyudas) + '*' : (mo.pvp ? 'Sin deducción' : '—'); }, function (mo) { return precioDe(mo) ? -precioDe(mo) : null; }],
         ['Carnet', function (mo) { return LIC[mo.lic][1]; }],
         ['Tipo', function (mo) { return TIPOS[mo.tipo].corto; }],
         ['Velocidad', function (mo) { return mo.vmax ? mo.vmax + ' km/h' : '—'; }, function (mo) { return mo.vmax || null; }],
