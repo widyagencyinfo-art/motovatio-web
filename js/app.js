@@ -151,13 +151,14 @@
   function cv(kw) { return Math.round(kw * 1.36); }
   // 21-nov-2026 (Jorge): el Silence S04, por ser cuadriciclo, 450 € (GASTOS.especiales en precios.js)
   function gastosEur(mo) { return (mo && GASTOS && GASTOS.especiales && GASTOS.especiales[mo.id]) || (GASTOS && GASTOS.eur); }
-  // 1-dic-2026 (Jorge): IRPF reservando con el 25 % antes del 31-12-2026 (LIRPF DA 58.ª 1.b). El 25 % va sobre PVP + gastos, para no quedarse corto. Se apaga solo el 1-ene-2027.
+  // 1-dic-2026 (Jorge): IRPF reservando con el 25 % antes del 31-12-2026 (LIRPF DA 58.ª 1.b). 25 % del PVP, como lo da Jorge, y aparte el 25 % de los gastos (la ley los cuenta). Se apaga solo el 1-ene-2027.
   function irpf25Vivo() { return new Date() < new Date('2027-01-01T00:00:00+01:00'); }
   function irpf25(mo) {
     if (!mo || !mo.conAyudas || !mo.pvp || !irpf25Vivo()) return '';
-    var senal = Math.ceil((mo.pvp + (gastosEur(mo) || 0)) * 0.25);
+    var c = mo.pvp * 0.25, extra = (gastosEur(mo) || 0) * 0.25;
+    var dec = function (n) { var e = Math.floor(n + 1e-9), d = Math.round((n - e) * 100); return String(e).replace(/\B(?=(\d{3})+$)/g, '.') + (d ? ',' + (d < 10 ? '0' : '') + d : '') + ' €'; };
     return '<div class="i25f"><b>¿La quieres para 2027? No pierdas el 15\u00a0%.</b>' +
-      '<p>Paga <strong>' + eur(senal) + '</strong> (el 25 %) antes del 31 de diciembre y recupera unos <strong>' + eur(mo.irpf || mo.pvp - mo.conAyudas) + '</strong> en la renta, según tu caso. La matriculas cuando quieras, hasta diciembre de 2028.</p>' +
+      '<p>Resérvala con el 25 %, <strong>' + dec(c) + '</strong>, antes del 31 de diciembre y recupera unos <strong>' + eur(mo.irpf || mo.pvp - mo.conAyudas) + '</strong> en la renta, según tu caso. La matriculas cuando quieras, hasta diciembre de 2028.</p>' + (extra ? '<p class="i25f__n">Más ' + dec(extra) + ', el 25 % de los gastos de matriculación, preentrega y transporte.</p>' : '') +
       '<a href="ayudas-motos-electricas-2026#reserva-25">Cómo funciona</a></div>';
   }
   function gastosTxt(mo) { return GASTOS ? '+ ' + eur(gastosEur(mo)) + ' de ' + GASTOS.txt : ''; }

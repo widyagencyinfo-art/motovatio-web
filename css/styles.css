@@ -1017,3 +1017,4 @@ body[data-page="reservar"] .res{background:var(--soft);padding:18px 0 48px}
 .i25p b,.i25p span{display:block}
 #reserva-25{scroll-margin-top:90px}
 @media(min-width:860px){.i25__ej{grid-template-columns:repeat(3,1fr)}.i25p{grid-template-columns:repeat(3,1fr)}}
+.i25f .i25f__n{font-size:.8rem;color:#A9B6C8}
