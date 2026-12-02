@@ -444,7 +444,7 @@
     var slug = document.body.getAttribute('data-m') || new URLSearchParams(location.search).get('m');
     var x = MARCAS.filter(function (m) { return m.slug === slug; })[0] || MARCAS[0];
     if (!document.body.getAttribute('data-m')) document.title = x.nombre + ' eléctricas en Dos Hermanas · Motovatio';
-    $('#bNombre').textContent = x.nombre;
+    if (!$('#bNombre').hasAttribute('data-fijo')) $('#bNombre').textContent = x.nombre;
     $('#bFrase').textContent = x.frase;
     $('#bTexto').textContent = x.texto;
     $('#bTags').innerHTML = (x.oficial ? '<span class="tag tag--green">Distribuidor oficial</span>' : '') +
