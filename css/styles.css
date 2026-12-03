@@ -1031,3 +1031,8 @@ body[data-page="reservar"] .res{background:var(--soft);padding:18px 0 48px}
 .zres{background:rgba(31,95,240,.05);border-radius:12px;padding:14px 18px;margin:0 0 18px}
 .zres ul{margin:6px 0 0}
 .seotxt h3{margin:24px 0 8px}
+
+.zcalc{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:0 0 16px}
+.zcalc label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.92rem}
+.zcalc input,.zcalc select{font:inherit;font-weight:400;padding:10px 12px;border:1px solid rgba(0,0,0,.18);border-radius:10px;background:#fff}
+.zcalc small{font-weight:400;opacity:.65}
