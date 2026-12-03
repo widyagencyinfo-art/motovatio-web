@@ -104,6 +104,8 @@
     marcas.push('<li><a href="ciclomotores-electricos-sevilla">Ciclomotores eléctricos</a></li>');
     marcas.push('<li><a href="motos-electricas-125-carnet-coche">Motos 125 con carnet de coche</a></li>');
     marcas.push('<li><a href="ahorro-moto-electrica">Calculadora de ahorro</a></li>');
+    marcas.push('<li><a href="autonomia-moto-electrica">Autonomía real</a></li>');
+    marcas.push('<li><a href="seguro-moto-electrica">Seguro de moto eléctrica</a></li>');
     marcas.push('<li><a href="novedades">Novedades y reservas</a></li>');
     marcas.push('<li><a href="envio">Envío a domicilio</a></li>');
     marcas.push('<li><a href="taller">Taller y cita</a></li>');
