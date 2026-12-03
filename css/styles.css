@@ -1018,3 +1018,13 @@ body[data-page="reservar"] .res{background:var(--soft);padding:18px 0 48px}
 #reserva-25{scroll-margin-top:90px}
 @media(min-width:860px){.i25__ej{grid-template-columns:repeat(3,1fr)}.i25p{grid-template-columns:repeat(3,1fr)}}
 .i25f .i25f__n{font-size:.8rem;color:#A9B6C8}
+
+/* tablas de precios y comparativas en textos SEO (3-dic) */
+.ztab{width:100%;border-collapse:collapse;margin:6px 0 16px;font-size:.95rem}
+.ztab th,.ztab td{padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.09);text-align:left;vertical-align:top}
+.ztab th{font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.03em;opacity:.75}
+.ztab td:last-child,.ztab th:last-child{text-align:right;white-space:nowrap}
+.ztab-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.zact{font-size:.85rem;opacity:.7;margin-top:6px}
+.zres{background:rgba(31,95,240,.05);border-radius:12px;padding:14px 18px;margin:0 0 18px}
+.zres ul{margin:6px 0 0}
