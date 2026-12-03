@@ -1023,7 +1023,9 @@ body[data-page="reservar"] .res{background:var(--soft);padding:18px 0 48px}
 .ztab{width:100%;border-collapse:collapse;margin:6px 0 16px;font-size:.95rem}
 .ztab th,.ztab td{padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.09);text-align:left;vertical-align:top}
 .ztab th{font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.03em;opacity:.75}
-.ztab td:last-child,.ztab th:last-child{text-align:right;white-space:nowrap}
+.ztab td:last-child,.ztab th:last-child{text-align:right}
+.ztab td:nth-last-child(-n+3),.ztab th:nth-last-child(-n+3){white-space:nowrap}
+.ztab td:first-child{min-width:130px}
 .ztab-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .zact{font-size:.85rem;opacity:.7;margin-top:6px}
 .zres{background:rgba(31,95,240,.05);border-radius:12px;padding:14px 18px;margin:0 0 18px}
