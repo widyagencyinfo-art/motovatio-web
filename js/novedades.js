@@ -4,9 +4,9 @@ window.NOVEDADES = {
   senal: 500,
   modelos: [
     {
-      id: 'x47', nombre: 'Ultraviolette X-47 Venom Recon+', corto: 'X-47 Venom', etiqueta: 'Novedad · Silence',
+      id: 'x47', nombre: 'Ultraviolette X-47 Venom Recon+', corto: 'X-47 Venom', etiqueta: 'Novedad · Ultraviolette',
       frase: 'La aventura eléctrica de 39,7 CV con carnet A1.',
-      txt: 'Radar de 77 GHz, cámaras delantera y trasera, pantalla táctil de 7" y 134 km de autonomía combinada. La distribuye Silence.',
+      txt: 'Radar de 77 GHz, cámaras delantera y trasera, pantalla táctil de 7" y 134 km de autonomía combinada. La distribuye Rhino Motorcycles.',
       img: 'img/novedades/x47-negra.webp',
       fondo: '#d3d3d4',
       colores: [
