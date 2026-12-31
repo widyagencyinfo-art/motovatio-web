@@ -1039,7 +1039,6 @@ body[data-page="reservar"] .res{background:var(--soft);padding:18px 0 48px}
 
 /* ---------- calculadora de ahorro (js/ahorro.js, 31-dic-2026): va encima de .calc ---------- */
 .aho{margin-top:0;align-items:start}
-#electrico .aho{margin-top:30px}
 .aho>*{min-width:0}
 .aho__sel{display:grid;gap:12px}
 .calc .aho__sel label,.calc .aho__aj label{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0;font:600 .88rem var(--font-t);color:#C8D3E6}
@@ -1069,5 +1068,6 @@ body[data-page="reservar"] .res{background:var(--soft);padding:18px 0 48px}
 .aho__fu ul{display:grid;gap:9px;padding:4px 0 6px;max-width:78ch}
 .aho__fu b{color:#fff}
 .aho__fu a{color:#19D46E;text-decoration:underline;text-underline-offset:2px}
-#ahorro{scroll-margin-top:100px;padding-top:0}
+#ahorro{scroll-margin-top:100px}
+[data-page=moto] #ahorro{padding-top:0}
 @media(min-width:900px){.aho__sel{grid-template-columns:1fr 1fr}.aho__sel label:only-child{grid-column:1/-1}.aho__fu{grid-column:1/-1}.aho .calc__out{position:sticky;top:90px}}
