@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261201i">
+<link rel="stylesheet" href="css/styles.css?v=20261231a">
 </head>
 <body data-page="home">
 
@@ -215,26 +215,8 @@
     <div class="wrap">
       <p class="eyebrow">Por qué eléctrica</p>
       <h2>Lo que cambia el primer día.</h2>
-      <div class="calc" id="calc" data-l100="3" data-eurl="1.55" data-kwh100="4.06" data-eurkwh="0.17">
-        <div class="calc__in">
-          <p class="eyebrow">Haz la cuenta</p>
-          <h3>¿Cuánto te ahorras en gasolina?</h3>
-          <label for="calcKm"><span>Kilómetros al día</span><output id="calcKmV"></output></label>
-          <input type="range" id="calcKm" min="5" max="100" step="5" value="25">
-          <label for="calcDias"><span>Días a la semana</span><output id="calcDiasV"></output></label>
-          <input type="range" id="calcDias" min="1" max="7" step="1" value="5">
-        </div>
-        <div class="calc__out">
-          <p class="calc__big"><small>Te ahorras al año</small><b id="calcAno"></b></p>
-          <ul>
-            <li><span>Gasolina al mes</span><b id="calcGas"></b></li>
-            <li><span>Luz al mes</span><b id="calcLuz"></b></li>
-            <li class="calc__es"><span>Ahorro al mes</span><b id="calcMes"></b></li>
-          </ul>
-          <a class="btn btn--green" data-wa="Hola, te escribo desde la web">Pregúntanos por WhatsApp</a>
-        </div>
-        <p class="calc__nota">Cálculo orientativo para <span id="calcKmMes"></span> km al mes. Supuestos: una 125 de gasolina que gasta 3 l cada 100 km con la gasolina a 1,55 €/l, frente a una eléctrica que gasta 4 kWh cada 100 km (la Silence S02 hace 138 km con 5,6 kWh) con la luz a 0,17 €/kWh.</p>
-      </div>
+      <div data-ahorro="silence-s02-l3e"></div>
+      <p class="zact">Cómo se hace la cuenta y ejemplos, en la <a href="ahorro-moto-electrica"><u>guía de ahorro</u></a>.</p>
 
       <div class="facts">
         <article class="fact"><span class="fact__n">01</span><h3>No pisas la gasolinera</h3><p>Se carga en un enchufe normal, como el móvil. La enchufas por la noche y por la mañana está lista.</p></article>
@@ -353,5 +335,6 @@
 <script src="js/data.js?v=20261201"></script>
 <script src="js/precios.js?v=20261201"></script>
 <script src="js/app.js?v=20261203b"></script>
+<script src="js/ahorro.js?v=20261231a"></script>
 </body>
 </html>

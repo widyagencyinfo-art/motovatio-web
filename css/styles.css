@@ -1036,3 +1036,38 @@ body[data-page="reservar"] .res{background:var(--soft);padding:18px 0 48px}
 .zcalc label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.92rem}
 .zcalc input,.zcalc select{font:inherit;font-weight:400;padding:10px 12px;border:1px solid rgba(0,0,0,.18);border-radius:10px;background:#fff}
 .zcalc small{font-weight:400;opacity:.65}
+
+/* ---------- calculadora de ahorro (js/ahorro.js, 31-dic-2026): va encima de .calc ---------- */
+.aho{margin-top:0;align-items:start}
+#electrico .aho{margin-top:30px}
+.aho>*{min-width:0}
+.aho__sel{display:grid;gap:12px}
+.calc .aho__sel label,.calc .aho__aj label{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0;font:600 .88rem var(--font-t);color:#C8D3E6}
+.aho select,.aho__aj input{width:100%;min-height:48px;padding:0 14px;border:1.5px solid rgba(255,255,255,.22);border-radius:var(--r-s);background:rgba(255,255,255,.07);color:#fff;font:600 1rem var(--font-b)}
+.aho select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%2319D46E' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px;text-overflow:ellipsis}
+.aho select option,.aho select optgroup{color:var(--ink);background:#fff}
+.aho__modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 4px;padding:0;border:0;min-width:0}
+.aho__modos legend{padding:0;margin-bottom:6px;font:600 .88rem var(--font-t);color:#C8D3E6}
+.calc .aho__modos label{display:block;margin:0;cursor:pointer}
+.aho__modos input{position:absolute;opacity:0;pointer-events:none}
+.aho__modos span{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 4px;border:1.5px solid rgba(255,255,255,.18);border-radius:var(--r-s);text-align:center;transition:border-color .18s,background .18s}
+.aho__modos label:hover span{border-color:rgba(255,255,255,.45)}
+.aho__modos b{font:700 .86rem var(--font-t);color:#fff}
+.aho__modos i{font:800 1.12rem var(--font-t);font-style:normal;color:#fff}
+.aho__modos small{font:500 .72rem var(--font-b);color:#A9B6C8}
+.aho__modos input:checked+span{border-color:#19D46E;background:rgba(25,212,110,.14)}
+.aho__modos input:checked+span i{color:#19D46E}
+.aho__modos input:focus-visible+span{outline:3px solid var(--green-2);outline-offset:3px}
+.aho__aj{margin-top:14px}
+.aho summary{cursor:pointer;padding:10px 0;font:700 .95rem var(--font-t);color:#19D46E}
+.aho__aj>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end;padding-top:6px}
+.aho .calc__big b{font:800 clamp(3rem,12vw,4.2rem)/1 var(--font-t);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.aho .calc__big span{font-size:.9rem;line-height:1.45;margin-top:6px}
+.aho .calc__out li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.aho--no .calc__big b{color:var(--ink)}
+.aho__fu{border-top:1px solid rgba(255,255,255,.14);padding-top:6px;font-size:.88rem;line-height:1.55}
+.aho__fu ul{display:grid;gap:9px;padding:4px 0 6px;max-width:78ch}
+.aho__fu b{color:#fff}
+.aho__fu a{color:#19D46E;text-decoration:underline;text-underline-offset:2px}
+#ahorro{scroll-margin-top:100px;padding-top:0}
+@media(min-width:900px){.aho__sel{grid-template-columns:1fr 1fr}.aho__sel label:only-child{grid-column:1/-1}.aho__fu{grid-column:1/-1}.aho .calc__out{position:sticky;top:90px}}
