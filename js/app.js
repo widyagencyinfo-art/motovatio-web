@@ -157,16 +157,6 @@
   function cv(kw) { return Math.round(kw * 1.36); }
   // 21-nov-2026 (Jorge): el Silence S04, por ser cuadriciclo, 450 € (GASTOS.especiales en precios.js)
   function gastosEur(mo) { return (mo && GASTOS && GASTOS.especiales && GASTOS.especiales[mo.id]) || (GASTOS && GASTOS.eur); }
-  // 1-dic-2026 (Jorge): IRPF reservando con el 25 % antes del 31-12-2026 (LIRPF DA 58.ª 1.b). 25 % del PVP, como lo da Jorge, y aparte el 25 % de los gastos (la ley los cuenta). Se apaga solo el 1-ene-2027.
-  function irpf25Vivo() { return new Date() < new Date('2027-01-01T00:00:00+01:00'); }
-  function irpf25(mo) {
-    if (!mo || !mo.conAyudas || !mo.pvp || !irpf25Vivo()) return '';
-    var c = mo.pvp * 0.25, extra = (gastosEur(mo) || 0) * 0.25;
-    var dec = function (n) { var e = Math.floor(n + 1e-9), d = Math.round((n - e) * 100); return String(e).replace(/\B(?=(\d{3})+$)/g, '.') + (d ? ',' + (d < 10 ? '0' : '') + d : '') + ' €'; };
-    return '<div class="i25f"><b>¿La quieres para 2027? No pierdas el 15\u00a0%.</b>' +
-      '<p>Resérvala con el 25 %, <strong>' + dec(c) + '</strong>, antes del 31 de diciembre y recupera unos <strong>' + eur(mo.irpf || mo.pvp - mo.conAyudas) + '</strong> en la renta, según tu caso. La matriculas cuando quieras, hasta diciembre de 2028.</p>' + (extra ? '<p class="i25f__n">Más ' + dec(extra) + ', el 25 % de los gastos de matriculación, preentrega y transporte.</p>' : '') +
-      '<a href="ayudas-motos-electricas-2026#reserva-25">Cómo funciona</a></div>';
-  }
   function gastosTxt(mo) { return GASTOS ? '+ ' + eur(gastosEur(mo)) + ' de ' + GASTOS.txt : ''; }
   // 17-nov-2026 (Darío): los dos precios igual de grandes: «Antes de ayudas» (oscuro, sin tachar) y «Con IRPF» (verde; sin Plan Auto+ desde el 1-dic-2026)
   function dosPrecios(mo) { return '<span class="p2"><span class="p2__f"><span class="p2__l">Precio PVP</span><b>' + eur(mo.pvp) + '</b></span><span class="p2__f p2__f--ay"><span class="p2__l">Con IRPF*</span><b>' + eur(mo.conAyudas) + '</b></span></span>'; }
@@ -484,7 +474,7 @@
     if (!$('#hnVis') || !lista.length) return;
     if (VISOR.nano) visor($('#hnVis'), VISOR.nano);
     var d = desde(lista);
-    if (d) $('#hnDesde').innerHTML = 'Desde <b>' + eur(d) + '*</b>';
+    if (d) $('#hnDesde').innerHTML = 'Desde <b>' + eur(d) + '</b>';
     $('#hnVers').innerHTML = lista.map(function (mo) {
       var pr = mo.conAyudas || mo.pvp;
       return '<a class="nver" href="' + uMoto(mo.id) + '">' +
@@ -493,7 +483,7 @@
         licHtml(mo) +
         '<span class="nver__p">' + (pr ? 'Desde ' + eur(pr) + (mo.conAyudas ? '*' : '') : 'Precio a consultar') + '</span>' +
       '</a>';
-    }).join('') + '<p class="nhome__nota">*Precio final estimado con la deducción del 15 % en el IRPF (compras hasta el 31-12-2026). En la compra se paga el PVP y el IRPF se recupera en la declaración de la renta. ' + (GASTOS ? 'Se suman ' + eur(GASTOS.eur) + ' de ' + esc(GASTOS.txt) + '.' : '') + '</p>';
+    }).join('') + '<p class="nhome__nota">Precio PVP. ' + (GASTOS ? 'Se suman ' + eur(GASTOS.eur) + ' de ' + esc(GASTOS.txt) + '.' : '') + '</p>';
   }
 
   /* ---------- novedades y reservas anticipadas (window.NOVEDADES) ---------- */
@@ -545,7 +535,7 @@
     var lista = TODOS.filter(function (m) { return m.tipo === 'nano'; });
     if (VISOR.nano) visor($('#nVis'), VISOR.nano);
     var d = desde(lista), dd = $('#nDesde');
-    if (d && dd) dd.innerHTML = 'Desde <b>' + eur(d) + '*</b>';
+    if (d && dd) dd.innerHTML = 'Desde <b>' + eur(d) + '</b>';
     $('#nanos').innerHTML = lista.map(function (mo) {
       var x = mo.marca, nombre = nombreModelo(x, mo), filas = [];
       if (mo.vmax) filas.push(['Velocidad', mo.vmax + ' km/h']);
@@ -803,8 +793,6 @@
     $('#fPrecio').innerHTML = (mo.pvp
       ? (mo.conAyudas ? dosPrecios(mo) : '<small>Precio PVP</small><b class="pvp">' + eur(mo.pvp) + '</b>')
       : '<b class="fprecio__c">Precio a consultar</b>') + (GASTOS ? '<em>' + esc(gastosTxt(mo)) + '</em>' : '');
-    var i25 = irpf25(mo);
-    if (i25 && !$('.i25f')) $('#fPrecio').insertAdjacentHTML('afterend', i25);
     $('#fWa').href = wa('Hola, quiero más información sobre ' + art(mo) + nombre + '.');
     $('#fWa').target = '_blank'; $('#fWa').rel = 'noopener';
     if ($('#fRes')) { var rr = reservaDe(mo.id); $('#fRes').href = uReserva(mo.id); $('#fRes').textContent = 'Reservar por ' + eur(rr.eur); }
@@ -864,7 +852,6 @@
       var bat = function (mo) { var m = /^([\d,]+) kWh/.exec(mo.bat || ''); return m ? parseFloat(m[1].replace(',', '.')) : 0; };
       var filas = [
         ['Precio PVP', function (mo) { return mo.pvp ? eur(mo.pvp) : 'A consultar'; }],
-        ['Con IRPF', function (mo) { return mo.conAyudas ? eur(mo.conAyudas) + '*' : (mo.pvp ? 'Sin deducción' : '—'); }, function (mo) { return precioDe(mo) ? -precioDe(mo) : null; }],
         ['Carnet', function (mo) { return LIC[mo.lic][1]; }],
         ['Tipo', function (mo) { return TIPOS[mo.tipo].corto; }],
         ['Velocidad', function (mo) { return mo.vmax ? mo.vmax + ' km/h' : '—'; }, function (mo) { return mo.vmax || null; }],
@@ -945,7 +932,6 @@
   if (pagina === 'motos') paginaMotos();
   if (pagina === 'moto') paginaMoto();
   if (pagina === 'comparar') paginaComparar();
-  if (!irpf25Vivo()) Array.prototype.forEach.call(document.querySelectorAll('[data-hasta-2026]'), function (n) { n.remove(); });
   if (pagina === 'reservar') paginaReservar();
   if (pagina === 'reserva-ok') paginaReservaOk();
   if (pagina === 'envio') { paginaEnvio(); contacto(); }
